@@ -2865,48 +2865,10 @@ main {
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
   transition: all 0.25s ease;
   height: 100%; /* Все карточки одинаковой высоты */
-   box-sizing: border-box;
   overflow: hidden;
 }
 .popular-review-card .specialist-city {
   margin-bottom: 10px;
-}
-
-.popular-review-card .ad-label {
-  margin-top: 0 !important;
-  margin-bottom: 12px;
-  padding: 0;
-  line-height: 1.4;
-  flex-shrink: 0;
-}
-
-/* Блок портфолио прижимаем к нижней части карточки */
-.popular-review-card .specialist-contact-box {
-  margin-top: auto;
-}
-/* Одинаковая высота карточек */
-.popular-reviews-grid {
-  align-items: stretch;
-}
-
-.popular-review-card {
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
-}
-
-.popular-review-card .ad-label {
-  margin-top: 0 !important;
-  margin-bottom: 12px;
-  padding: 0;
-  min-height: 0;
-  display: block;
-  line-height: 1.4;
-}
-
-.popular-review-card .specialist-contact-box {
-  margin-top: auto;
 }
 
 /* Hover эффект */
@@ -2938,6 +2900,7 @@ main {
     gap: 15px;
   }
 }
+
 /*========стиль карточки страницы Помады (img+ text)===================== */
 .beauty-tip-section {
   margin: 50px 0;
