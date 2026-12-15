@@ -8880,3 +8880,7 @@ body.modal-open {
   text-decoration: underline;
   text-underline-offset: 4px;
 }
+.grid-2 > aside {
+  padding-bottom: 45px;
+  box-sizing: border-box;
+}
