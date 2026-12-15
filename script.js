@@ -994,3 +994,21 @@ document.addEventListener("DOMContentLoaded", () => {
     }, 350);
   });
 });
+
+// anna maria card
+document.addEventListener("DOMContentLoaded", function () {
+    const hero = document.querySelector(".page-hero-img-ana");
+    const image = hero?.querySelector(".hero-ana-image");
+
+    if (!hero || !image) return;
+
+    function startHeroAnimation() {
+      hero.classList.add("is-loaded");
+    }
+
+    if (image.complete && image.naturalWidth > 0) {
+      startHeroAnimation();
+    } else {
+      image.addEventListener("load", startHeroAnimation, { once: true });
+    }
+  });
