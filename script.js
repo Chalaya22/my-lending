@@ -1,3 +1,30 @@
+/*================ GOOGLE ANALYTICS =================++++++++++++++++*/
+
+function loadAnalytics() {
+  if (window.gaLoaded) return;
+
+  window.gaLoaded = true;
+
+  const script = document.createElement("script");
+  script.async = true;
+  script.src = "https://www.googletagmanager.com/gtag/js?id=G-P2K17Z6B4E";
+  document.head.appendChild(script);
+
+  window.dataLayer = window.dataLayer || [];
+
+  function gtag() {
+    dataLayer.push(arguments);
+  }
+
+  window.gtag = gtag;
+
+  gtag("js", new Date());
+
+  gtag("config", "G-P2K17Z6B4E", {
+    anonymize_ip: true,
+  });
+}
+
 // ================= SCROLL LOCK FIX =================
 
 window.addEventListener("load", () => {
@@ -100,102 +127,262 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  /* =========================
-          SEND REVIEW <<IMPARTESTE EXPIRIENTA TA>> FORMA 1
-  ========================== */
+ 
 
-  window.sendReview = function () {
+/* =========================
+   SEND REVIEW <<IMPARTESTE EXPIRIENTA TA>> FORMA 1
+========================== */
+
+window.sendReview = async function () {
+  const isRomanian = window.location.pathname.includes("/ro/");
+
+  const skinType = document.getElementById("skinType").value;
+  const effect = document.getElementById("effect").value;
+  const reaction = document.getElementById("reaction").value;
+  const time = document.getElementById("time").value;
+  const extra = document.getElementById("extra").value.trim();
+
+  const rating =
+    document.querySelector(".stars").getAttribute("data-rating") || "0";
+
+  const page = window.location.href;
+
+  const review = `
+Страница: ${page}
+
+Тип кожи: ${skinType || "Не указано"}
+
+Эффект: ${effect || "Не указано"}
+
+Реакция: ${reaction || "Не указано"}
+
+Когда появился результат: ${time || "Не указано"}
+
+Оценка: ${rating}/5
+
+Комментарий:
+${extra || "Нет комментария"}
+`;
+
+  try {
+    const response = await fetch("https://formspree.io/f/mlgqkgwd", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+      },
+      body: JSON.stringify({
+        _subject: "Новый отзыв об ингредиенте",
+        message: review,
+      }),
+    });
+
+    const data = await response.json();
+
+    console.log("Status:", response.status);
+    console.log("Response:", data);
+
+    if (response.ok) {
+      alert(
+        isRomanian
+          ? "Mulțumim! 💙\n\nRecenzia a fost trimisă."
+          : "Спасибо! 💙\n\nВаш отзыв отправлен."
+      );
+
+      document.getElementById("reviewForm").reset();
+
+      document.querySelector(".stars").setAttribute("data-rating", "0");
+
+      document.querySelectorAll(".stars span").forEach((star) => {
+        star.classList.remove("active");
+      });
+    } else {
+      alert(JSON.stringify(data));
+    }
+  } catch (error) {
+    console.error(error);
+
+    alert(
+      isRomanian
+        ? "A apărut o eroare. Încearcă din nou."
+        : "Произошла ошибка. Попробуйте еще раз."
+    );
+  }
+};
+
+  
+  /* =========================
+      SEND REVIEW <<ABONEAZA TE LA ARTICOLELE NOSTRE>> FORMA 2
+========================== */
+
+document.querySelectorAll(".newsletter-form").forEach((form) => {
+  form.addEventListener("submit", async function (e) {
+    e.preventDefault();
+
     const isRomanian = window.location.pathname.includes("/ro/");
 
-    if (isRomanian) {
+    const formData = new FormData(form);
+
+    try {
+      const response = await fetch(form.action, {
+        method: "POST",
+        body: formData,
+        headers: {
+          Accept: "application/json",
+        },
+      });
+
+      if (response.ok) {
+        alert(
+          isRomanian
+            ? "Mulțumim! 💙\n\nTe-ai abonat cu succes."
+            : "Спасибо! 💙\n\nВы успешно подписались."
+        );
+
+        form.reset();
+      } else {
+        throw new Error();
+      }
+    } catch (error) {
       alert(
-        "Mulțumim pentru recenzie! 💙\n\nFuncția de trimitere va fi disponibilă imediat după lansarea site-ului.",
-      );
-    } else {
-      alert(
-        "Спасибо за отзыв! 💙\n\nФункция отправки будет доступна сразу после запуска сайта.",
+        isRomanian
+          ? "A apărut o eroare. Încearcă din nou."
+          : "Произошла ошибка. Попробуйте еще раз."
       );
     }
+  });
+});
+
+
+
+ /* =========================
+   SUBSCRIBE MODAL FORMA 3
+========================= */
+
+const modal = document.getElementById("subscribe-modal");
+
+if (modal) {
+
+  const openBtns = document.querySelectorAll("[data-open-subscribe]");
+  const closeBtns = modal.querySelectorAll("[data-close-subscribe]");
+  const form = modal.querySelector(".subscribe-form");
+
+
+  const openModal = (e) => {
+    e.preventDefault();
+
+    modal.classList.add("active");
+    document.body.style.overflow = "hidden";
   };
 
-  /* =========================
-          SEND REVIEW <<ABONEAZA TE LA ARTICOLELE NOSTRE>> FORMA 2
-  ========================== */
-  document.querySelectorAll(".newsletter-form").forEach((form) => {
-    form.addEventListener("submit", function (e) {
-      e.preventDefault();
 
-      const isRomanian = window.location.pathname.includes("/ro/");
+  const closeModal = () => {
+    modal.classList.remove("active");
+    document.body.style.overflow = "";
+  };
 
-      if (isRomanian) {
-        alert(
-          "Mulțumim pentru abonare! 💙\n\nNewsletterul va fi disponibil după lansarea oficială a site-ului.",
-        );
-      } else {
-        alert(
-          "Спасибо за подписку! 💙\n\nРассылка станет доступна сразу после официального запуска сайта.",
-        );
-      }
 
-      form.reset();
-    });
+  openBtns.forEach((btn) => {
+    btn.addEventListener("click", openModal);
   });
 
-  /* =========================
-          SUBSCRIBE MODAL FORMA 3
-  ========================== */
 
-  const modal = document.getElementById("subscribe-modal");
+  closeBtns.forEach((btn) => {
+    btn.addEventListener("click", closeModal);
+  });
 
-  if (modal) {
-    const openBtns = document.querySelectorAll("[data-open-subscribe]");
-    const closeBtns = modal.querySelectorAll("[data-close-subscribe]");
-    const form = modal.querySelector(".subscribe-form");
 
-    const closeModal = () => {
-      modal.classList.remove("active");
-      document.body.style.overflow = "";
-      location.reload();
-    };
 
-    openBtns.forEach((btn) => {
-      btn.addEventListener("click", (e) => {
-        e.preventDefault();
-        modal.classList.add("active");
-        document.body.style.overflow = "hidden";
-      });
-    });
+  if (form) {
 
-    closeBtns.forEach((btn) => {
-      btn.addEventListener("click", closeModal);
-    });
+    form.addEventListener("submit", async (e) => {
 
-    if (form) {
-      form.addEventListener("submit", (e) => {
-        e.preventDefault();
+      e.preventDefault();
 
-        const isRomanian = window.location.pathname.includes("/ro/");
 
-        if (isRomanian) {
-          form.innerHTML = `
-        <div class="subscribe-success">
-          <h3>Mulțumim! 💙</h3>
-          <p>Abonarea va fi disponibilă după lansarea oficială a site-ului.</p>
-        </div>
-      `;
-        } else {
-          form.innerHTML = `
-        <div class="subscribe-success">
-          <h3>Спасибо! 💙</h3>
-          <p>Подписка станет доступна сразу после официального запуска сайта.</p>
-        </div>
-      `;
+      const name = form.querySelector('[name="name"]').value;
+      const email = form.querySelector('[name="email"]').value;
+
+
+      try {
+
+        const response = await fetch(
+          "https://estetica-newsletter.chalayaolga22.workers.dev",
+          {
+            method: "POST",
+
+            headers: {
+              "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify({
+              name: name,
+              email: email
+            })
+          }
+        );
+
+
+        if (!response.ok) {
+          throw new Error("Worker error");
         }
 
-        setTimeout(closeModal, 2500);
-      });
-    }
+
+
+        const isRomanian =
+          window.location.pathname.includes("/ro/");
+
+
+
+        if (isRomanian) {
+
+          form.innerHTML = `
+            <div class="subscribe-success">
+              <h3>Mulțumim! 💙</h3>
+              <p>Te-ai abonat cu succes.</p>
+            </div>
+          `;
+
+        } else {
+
+          form.innerHTML = `
+            <div class="subscribe-success">
+              <h3>Спасибо! 💙</h3>
+              <p>Вы успешно подписались.</p>
+            </div>
+          `;
+
+        }
+        
+
+
+        setTimeout(() => {
+          closeModal();
+        }, 2500);
+
+
+
+      } catch (error) {
+
+        console.error(error);
+
+
+        form.innerHTML = `
+          <div class="subscribe-error">
+            <h3>Ошибка</h3>
+            <p>Попробуйте ещё раз.</p>
+          </div>
+        `;
+
+      }
+
+    });
+
   }
+
+}
+
+ 
 });
 
 /* =========================
@@ -203,19 +390,86 @@ document.addEventListener("DOMContentLoaded", () => {
   ========================== */
 document.addEventListener("DOMContentLoaded", () => {
   const form = document.querySelector(".collaboration-form");
-  const success = document.querySelector(".collaboration-success");
 
-  if (!form || !success) return;
+  if (!form) return;
 
-  form.addEventListener("submit", (e) => {
+  form.addEventListener("submit", async (e) => {
     e.preventDefault();
 
-    // здесь позже подключишь реальную отправку
-    form.style.display = "none";
-    success.hidden = false;
+    const company = form.querySelector('[name="company"]').value;
+    const email = form.querySelector('[name="email"]').value;
+    const category = form.querySelector('[name="category"]').value;
+    const collaboration = form.querySelector('[name="collaboration"]').value;
+    const message = form.querySelector('[name="message"]').value;
+    const website = form.querySelector('[name="website"]').value;
+
+    const isRussian = window.location.pathname.includes("/ru/");
+
+    try {
+      const response = await fetch(
+        "https://estetica-collaboration.chalayaolga22.workers.dev",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            company,
+            email,
+            category,
+            collaboration,
+            message,
+            website,
+          }),
+        }
+      );
+
+      if (!response.ok) {
+        throw new Error("Worker error");
+      }
+
+      if (isRussian) {
+        form.innerHTML = `
+          <div class="subscribe-success">
+            <h3>Спасибо! 💙</h3>
+            <p>Ваша заявка успешно отправлена.</p>
+          </div>
+        `;
+      } else {
+        form.innerHTML = `
+          <div class="subscribe-success">
+            <h3>Mulțumim! 💙</h3>
+            <p>Solicitarea dvs. a fost trimisă cu succes.</p>
+          </div>
+        `;
+      }
+
+    } catch (error) {
+      console.error(error);
+
+      if (isRussian) {
+        form.innerHTML = `
+          <div class="subscribe-error">
+            <h3>Ошибка</h3>
+            <p>Попробуйте ещё раз.</p>
+          </div>
+        `;
+      } else {
+        form.innerHTML = `
+          <div class="subscribe-error">
+            <h3>Eroare</h3>
+            <p>Vă rugăm să încercați din nou.</p>
+          </div>
+        `;
+      }
+    }
   });
 });
-/* появление надписи на картинке при скроле */
+
+
+/* =========================
+   ПОЯВЛЕНИЕ ТЕКСТА НА КАРТИНКЕ
+========================= */
 
 document.addEventListener("DOMContentLoaded", () => {
   const accentTexts = document.querySelectorAll(".image-accent-text");
@@ -225,13 +479,13 @@ document.addEventListener("DOMContentLoaded", () => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
           entry.target.classList.add("is-visible");
-          observer.unobserve(entry.target); // один раз
+          observer.unobserve(entry.target);
         }
       });
     },
     {
       threshold: 0.4,
-    },
+    }
   );
 
   accentTexts.forEach((text) => observer.observe(text));
@@ -361,7 +615,7 @@ function toggleDetails(button) {
 
   const lang = document.documentElement.lang;
 
-  let openText = "Подробнее";
+  let openText = "Открыть обзор";
   let closeText = "Скрыть";
 
   if (lang.startsWith("ro")) {
@@ -694,3 +948,67 @@ function handlePhone(btn) {
 function copyToClipboard(text) {
   navigator.clipboard.writeText(text);
 }
+
+/*================ COOKIE =================*/
+
+document.addEventListener("DOMContentLoaded", () => {
+  const banner = document.getElementById("cookieBanner");
+
+  if (!banner) return;
+
+  const button = document.getElementById("acceptCookies");
+
+  const isRussian = window.location.pathname.startsWith("/ru/");
+
+  // Переключение языка
+  banner.querySelectorAll(".cookie-ro").forEach((el) => {
+    el.style.display = isRussian ? "none" : "inline";
+  });
+
+  banner.querySelectorAll(".cookie-ru").forEach((el) => {
+    el.style.display = isRussian ? "inline" : "none";
+  });
+
+  // Проверяем согласие
+  const consent = localStorage.getItem("cookieConsent");
+
+  if (consent === "accepted") {
+    loadAnalytics();
+  } else {
+    banner.classList.add("show");
+  }
+
+  // Нажатие кнопки "Принять"
+  button.addEventListener("click", () => {
+    localStorage.setItem("cookieConsent", "accepted");
+
+    // Загружаем Google Analytics
+    loadAnalytics();
+
+    // Красиво скрываем баннер
+    banner.classList.add("hide");
+
+    setTimeout(() => {
+      banner.classList.remove("show");
+      banner.classList.remove("hide");
+    }, 350);
+  });
+});
+
+// anna maria card
+document.addEventListener("DOMContentLoaded", function () {
+    const hero = document.querySelector(".page-hero-img-ana");
+    const image = hero?.querySelector(".hero-ana-image");
+
+    if (!hero || !image) return;
+
+    function startHeroAnimation() {
+      hero.classList.add("is-loaded");
+    }
+
+    if (image.complete && image.naturalWidth > 0) {
+      startHeroAnimation();
+    } else {
+      image.addEventListener("load", startHeroAnimation, { once: true });
+    }
+  });
