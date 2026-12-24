@@ -4117,6 +4117,74 @@ html {
   gap: 6px;
 }
 
+<<<<<<< HEAD
+/* =========================
+   MORE INFO (РАСКРЫТИЕ ВНИЗ)
+========================= */
+
+.more-info {
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+
+  transition: all 0.3s ease;
+}
+
+.review-carousel-card.is-open .more-info {
+  max-height: 500px;
+  opacity: 1;
+  margin-top: 8px;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+
+.more-info-btn {
+  padding: 10px 14px;
+  border: none;
+  background: #000;
+  color: #fff;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.section-btn-carousel {
+  display: inline-flex; /* или flex, если кнопка на всю ширину */
+  justify-content: center; /* Центрирует по горизонтали */
+  align-items: center; /* Центрирует по вертикали */
+  padding: 10px 20px;
+
+  text-decoration: none;
+  background: #eee;
+
+  gap: 10px;
+
+  margin-bottom: 14px;
+  border-radius: 9px;
+
+  font-family: "Poppins", sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+
+  color: var(--text-main);
+  background: linear-gradient(135deg, #f6f1e6, #e9dcc1, #fdf8ec);
+
+  border: 1px solid rgba(207, 162, 74, 0.35);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.section-btn-carousel:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 18px 42px rgba(0, 0, 0, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+=======
+>>>>>>> f37933c6fe513a62a6709ffab18bcb389cd42e32
 .effect-level {
   display: flex;
   gap: 6px;
