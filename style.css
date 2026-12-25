@@ -614,7 +614,6 @@ body.menu-open .hamburger {
 .hero-subtitle {
   font-family: "Montserrat", sans-serif;
   font-size: clamp(14px, 2.5vw, 24px);
- 
 
   color: rgba(255, 255, 255, 0.85);
 
@@ -668,17 +667,12 @@ body.menu-open .hamburger {
   object-fit: cover;
   object-position: center;
   transform: translateY(0);
-  
 }
 
 /* Смещаем само изображение внутри Hero */
 .page-hero-img-ana img.hero-ana-image {
   object-position: center 20%;
 }
-
-
-
-
 
 .ingredient-hero-bg-img {
   position: absolute;
@@ -868,15 +862,11 @@ p {
   max-width: 760px;
   margin: 32px auto;
   padding: 26px 30px;
-   background:
-     linear-gradient(
-
+  background:
+    linear-gradient(
       135deg,
-
       rgba(255, 253, 250, 0.78),
-
       rgba(250, 246, 240, 0.86)
-
     ),
     url("/images/hero/consultation-b.webp") center / cover no-repeat;
   border: 1px solid #e5d3c3;
@@ -936,8 +926,7 @@ p {
     border-radius: 12px;
   }
 
-
-   .consultation-box h2 {
+  .consultation-box h2 {
     font-size: 1rem;
     letter-spacing: 0.08em;
     line-height: 1.6;
@@ -955,159 +944,143 @@ p {
    Consultation Services
 ========================== */
 
-.consultation-services{
-    max-width:1000px;
-    margin:70px auto;
-    padding:40px;
-    background:#f7f1ec;
-    border:1px solid #d4b27a;
-    border-radius:18px;
+.consultation-services {
+  max-width: 1000px;
+  margin: 70px auto;
+  padding: 40px;
+  background: #f7f1ec;
+  border: 1px solid #d4b27a;
+  border-radius: 18px;
 }
 
-.consultation-header{
-    text-align:center;
-    margin-bottom:20px;
+.consultation-header {
+  text-align: center;
+  margin-bottom: 20px;
 }
 
-.consultation-header span{
-    font-size:2rem;
+.consultation-header span {
+  font-size: 2rem;
 }
 
-.consultation-header h2{
-    color:#0b0b0b;
-    margin-top:10px;
-    font-size:1.5rem;
+.consultation-header h2 {
+  color: #0b0b0b;
+  margin-top: 10px;
+  font-size: 1.5rem;
 }
 
-.consultation-text{
-    max-width:720px;
-    margin:0 auto 35px;
-    text-align:center;
-    color:#5a463b;
-    line-height:1.8;
+.consultation-text {
+  max-width: 720px;
+  margin: 0 auto 35px;
+  text-align: center;
+  color: #5a463b;
+  line-height: 1.8;
 }
 
-.consultation-grid{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
-    gap:24px;
-    margin-bottom:35px;
+.consultation-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 24px;
+  margin-bottom: 35px;
 }
 
-.consultation-card{
-    background:#ffffff;
-    border:1px solid rgba(212,178,122,.35);
-    border-radius:18px;
-    padding:28px;
-    box-shadow:0 8px 20px rgba(0,0,0,.05);
+.consultation-card {
+  background: #ffffff;
+  border: 1px solid rgba(212, 178, 122, 0.35);
+  border-radius: 18px;
+  padding: 28px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
 
-    transition:
-        transform .35s ease,
-        box-shadow .35s ease,
-        border-color .35s ease,
-        background .35s ease;
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease,
+    border-color 0.35s ease,
+    background 0.35s ease;
 }
 
-.consultation-card h3{
-    color:#090908;
-    margin-bottom:16px;
-    transition:color .35s ease;
+.consultation-card h3 {
+  color: #090908;
+  margin-bottom: 16px;
+  transition: color 0.35s ease;
 }
 
-.consultation-card p{
-    color:black;
-    line-height:1.7;
+.consultation-card p {
+  color: black;
+  line-height: 1.7;
 }
 
 /* Hover */
 
-.consultation-card:hover{
+.consultation-card:hover {
+  transform: translateY(-8px);
 
-    transform:translateY(-8px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
 
-    box-shadow:
-        0 20px 40px rgba(0,0,0,.12);
+  border-color: #c9a46a;
 
-    border-color:#c9a46a;
-
-    background:#fffdf9;
-
+  background: #fffdf9;
 }
 
-.consultation-card:hover h3{
-
-    color:#b38740;
-
+.consultation-card:hover h3 {
+  color: #b38740;
 }
 
 /* красивое свечение */
 
-.consultation-card::before{
+.consultation-card::before {
+  content: "";
 
-    content:"";
+  position: absolute;
 
-    position:absolute;
+  inset: 0;
 
-    inset:0;
+  border-radius: 18px;
 
-    border-radius:18px;
+  pointer-events: none;
 
-    pointer-events:none;
+  opacity: 0;
 
-    opacity:0;
-
-    transition:.35s;
-
+  transition: 0.35s;
 }
 
-.consultation-card{
+.consultation-card {
+  position: relative;
 
-    position:relative;
-
-    overflow:hidden;
-
+  overflow: hidden;
 }
 
-.consultation-card:hover::before{
+.consultation-card:hover::before {
+  opacity: 1;
 
-    opacity:1;
-
-    box-shadow:
-        inset 0 0 0 1px rgba(212,178,122,.45);
-
+  box-shadow: inset 0 0 0 1px rgba(212, 178, 122, 0.45);
 }
 
-.consultation-card h3{
-    color:#0b0a0a;
-    margin-bottom:15px;
-    font-size:1rem;
+.consultation-card h3 {
+  color: #0b0a0a;
+  margin-bottom: 15px;
+  font-size: 1rem;
 }
 
-.consultation-card p{
-    color:#5a463b;
-    line-height:1.7;
+.consultation-card p {
+  color: #5a463b;
+  line-height: 1.7;
 }
 
-.consultation-services .section-btn-primary{
-    display:block;
-    width:fit-content;
-    margin:0 auto;
+.consultation-services .section-btn-primary {
+  display: block;
+  width: fit-content;
+  margin: 0 auto;
 }
 
-@media(max-width:768px){
+@media (max-width: 768px) {
+  .consultation-services {
+    padding: 24px;
+    margin: 40px 16px;
+  }
 
-.consultation-services{
-padding:24px;
-margin:40px 16px;
+  .consultation-header h2 {
+    font-size: 1.6rem;
+  }
 }
-
-.consultation-header h2{
-font-size:1.6rem;
-}
-
-}
-
-
 
 /* ================= FOOTER ================= */
 
@@ -3311,7 +3284,6 @@ html {
   }
 }
 
-
 /*======================REVIEW Cosmetica decorativ BROWS Page Desctop===========-*/
 /* Броская секция советы бровиста */
 .highlighted-section {
@@ -3665,24 +3637,24 @@ html {
   white-space: nowrap;
   border-radius: 6px;
   background: linear-gradient(135deg, #f6f1e6, #e9dcc1, #fdf8ec);
-  border: 1px solid rgba(207,162,74,.35);
+  border: 1px solid rgba(207, 162, 74, 0.35);
   color: var(--text-main);
   cursor: pointer;
-  transition: background-color .25s ease, box-shadow .25s ease;
+  transition:
+    background-color 0.25s ease,
+    box-shadow 0.25s ease;
 }
 
 .buttons-row .review-card-modal-btn:hover {
   background-color: #f7f7f7;
   color: #000;
-  box-shadow: 0 4px 10px rgba(0,0,0,.08);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
 }
 .review-card-modal-content {
   display: flex;
   flex-direction: column;
   height: 100%;
 }
-
-
 
 .buttons-row {
   order: 2;
@@ -3693,7 +3665,9 @@ html {
   max-height: 0;
   overflow: hidden;
   opacity: 0;
-  transition: max-height .5s ease, opacity .35s ease;
+  transition:
+    max-height 0.5s ease,
+    opacity 0.35s ease;
 }
 
 .review-card-modal-details.show {
@@ -3715,7 +3689,7 @@ html {
   width: 100%;
   max-width: 220px;
   min-width: 0;
-  
+
   height: auto;
   min-height: 36px;
   padding: 7px 8px;
@@ -3792,8 +3766,6 @@ html {
   .zoom-result {
     display: none !important;
   }
-
-
 }
 /* ==========================================
    КАРТОЧКИ С РАСКРЫВАЮЩИМИСЯ ХАРАКТЕРИСТИКАМИ
@@ -3806,8 +3778,7 @@ html {
 }
 
 /* Контент карточки */
-.review-card-modal:has(.review-card-modal-details)
-.review-card-modal-content {
+.review-card-modal:has(.review-card-modal-details) .review-card-modal-content {
   flex: 1 1 auto;
   min-height: 0;
 }
@@ -3841,15 +3812,14 @@ html {
 }
 
 /* Кнопки остаются перед характеристиками */
-.review-card-modal:has(.review-card-modal-details)
-.buttons-row {
+.review-card-modal:has(.review-card-modal-details) .buttons-row {
   margin-top: auto;
   flex-shrink: 0;
 }
 
 /* У раскрытых карточек содержимое не обрезается */
 .review-card-modal:has(.review-card-modal-details.show)
-.review-card-modal-content {
+  .review-card-modal-content {
   min-height: 0;
   overflow: visible;
 }
@@ -3865,7 +3835,7 @@ html {
   }
 
   .review-card-modal:has(.review-card-modal-details.show)
-  .review-card-modal-content {
+    .review-card-modal-content {
     overflow: visible;
   }
 }
@@ -3936,7 +3906,6 @@ html {
    ========================================== */
 
 @media (max-width: 768px) {
-
   .review-card-modal-details.show {
     padding: 14px 16px 20px;
     box-sizing: border-box;
@@ -3965,7 +3934,6 @@ html {
     margin-bottom: 8px;
     line-height: 1.6;
   }
-
 }
 
 /* ==================================КАРУСЕЛЬ */
@@ -4117,7 +4085,6 @@ html {
   gap: 6px;
 }
 
-<<<<<<< HEAD
 /* =========================
    MORE INFO (РАСКРЫТИЕ ВНИЗ)
 ========================= */
@@ -4183,9 +4150,7 @@ html {
     inset 0 1px 0 rgba(255, 255, 255, 0.8);
 }
 
-=======
->>>>>>> f37933c6fe513a62a6709ffab18bcb389cd42e32
-.effect-level {
+=======>>>>>>>f37933c6fe513a62a6709ffab18bcb389cd42e32 .effect-level {
   display: flex;
   gap: 6px;
   align-items: center;
@@ -4334,12 +4299,7 @@ html {
 
   color: var(--text-main);
 
-  background: linear-gradient(
-    135deg,
-    #f6f1e6,
-    #e9dcc1,
-    #fdf8ec
-  );
+  background: linear-gradient(135deg, #f6f1e6, #e9dcc1, #fdf8ec);
 
   transition:
     transform 0.25s ease,
@@ -4376,7 +4336,6 @@ a:focus {
    ========================================== */
 
 @media (max-width: 768px) {
-
   .carousel-card {
     flex: 0 0 82%;
     width: 82%;
@@ -7604,12 +7563,7 @@ body.modal-open {
 }
 /* Подборка Beauty Panda */
 .panda-products-section {
-  background: linear-gradient(
-    135deg,
-    #fbf5ef 0%,
-    #f8efe7 55%,
-    #f5eadb 100%
-  );
+  background: linear-gradient(135deg, #fbf5ef 0%, #f8efe7 55%, #f5eadb 100%);
 
   border: 1px solid #d8b98a;
   border-radius: 18px;
@@ -7645,29 +7599,19 @@ body.modal-open {
   color: #ff66c4;
   font-weight: 600;
   margin-left: 4px;
-    
-  
 }
 
-
 .panda-text {
-  color:black;
+  color: black;
   margin-left: 2px;
-   
- 
 }
 
 .beauty-panda-sidebar-card {
-  background: linear-gradient(
-    135deg,
-    #fffaf7 0%,
-    #f8eee8 55%,
-    #f4eadb 100%
-  );
+  background: linear-gradient(135deg, #fffaf7 0%, #f8eee8 55%, #f4eadb 100%);
 
   border: 1px solid #d4a041;
   border-radius: 12px;
-  box-shadow: 0 6px 18px rgba(180, 145, 100, 0.10);
+  box-shadow: 0 6px 18px rgba(180, 145, 100, 0.1);
 }
 
 .beauty-panda-sidebar-card .section-title-sidebar {
@@ -7707,13 +7651,7 @@ body.modal-open {
   border: 1px solid #d8c18c;
   border-radius: 25px;
 
-  background: linear-gradient(
-    125deg,
-    #fffdf8,
-    #f4e8cc,
-    #fffaf0,
-    #ead8ad
-  );
+  background: linear-gradient(125deg, #fffdf8, #f4e8cc, #fffaf0, #ead8ad);
 
   color: #80683f;
   font-size: 12px;
@@ -7723,8 +7661,8 @@ body.modal-open {
   white-space: nowrap;
 
   box-shadow:
-    0 2px 7px rgba(173, 133, 57, 0.10),
-    inset 0 1px 2px rgba(255,255,255,0.9);
+    0 2px 7px rgba(173, 133, 57, 0.1),
+    inset 0 1px 2px rgba(255, 255, 255, 0.9);
 
   overflow: hidden;
   isolation: isolate;
@@ -7747,7 +7685,7 @@ body.modal-open {
   background: linear-gradient(
     110deg,
     transparent,
-    rgba(255,255,255,0.85),
+    rgba(255, 255, 255, 0.85),
     transparent
   );
 
@@ -7819,7 +7757,6 @@ body.modal-open {
   background: #211b17;
 }
 
-
 /* Background image */
 
 .page-hero-img-ana .hero-ana-image {
@@ -7864,11 +7801,7 @@ body.modal-open {
       rgba(15, 12, 10, 0.12),
       rgba(15, 12, 10, 0.25)
     ),
-    linear-gradient(
-      0deg,
-      rgba(15, 12, 10, 0.55),
-      transparent 65%
-    );
+    linear-gradient(0deg, rgba(15, 12, 10, 0.55), transparent 65%);
 }
 
 /* Soft golden glow */
@@ -7878,12 +7811,11 @@ body.modal-open {
   inset: 0;
   z-index: 2;
   pointer-events: none;
-  background:
-    radial-gradient(
-      ellipse at 75% 35%,
-      rgba(226, 184, 105, 0.20),
-      transparent 45%
-    );
+  background: radial-gradient(
+    ellipse at 75% 35%,
+    rgba(226, 184, 105, 0.2),
+    transparent 45%
+  );
   opacity: 0;
 }
 
@@ -8021,12 +7953,11 @@ body.modal-open {
   }
 
   .page-hero-img-ana .hero-overlay {
-    background:
-      linear-gradient(
-        0deg,
-        rgba(15, 12, 10, 0.62),
-        rgba(15, 12, 10, 0.08)
-      );
+    background: linear-gradient(
+      0deg,
+      rgba(15, 12, 10, 0.62),
+      rgba(15, 12, 10, 0.08)
+    );
   }
 }
 
@@ -8056,17 +7987,10 @@ body.modal-open {
 /* Ana Maria — Glamour Editorial Intro */
 
 .ana-intro-section {
-  background: linear-gradient(
-    135deg,
-    #f6f1e6,
-    #e9dcc1,
-    #fdf8ec
-  );
-
-  
+  background: linear-gradient(135deg, #f6f1e6, #e9dcc1, #fdf8ec);
 
   box-shadow:
-    0 10px 30px rgba(0, 0, 0, 0.10),
+    0 10px 30px rgba(0, 0, 0, 0.1),
     inset 0 1px 0 rgba(255, 255, 255, 0.7);
   padding: 65px 20px;
 }
@@ -8129,8 +8053,8 @@ body.modal-open {
   }
 
   .ana-intro-title {
-  font-family: "Playfair Display", Georgia, serif;
-}
+    font-family: "Playfair Display", Georgia, serif;
+  }
 }
 /* ==========================================
    ANA MARIA BUSCU — SERVICES SECTION
@@ -8232,7 +8156,6 @@ body.modal-open {
   margin: 0;
 }
 
-
 /* ==========================================
    ANA MARIA BUSCU — FAQ SECTION
 ========================================== */
@@ -8294,13 +8217,11 @@ body.modal-open {
   margin: 0;
 }
 
-
 /* ==========================================
    RESPONSIVE — TABLET
 ========================================== */
 
 @media (max-width: 768px) {
-
   .ana-services-section {
     gap: 15px;
     padding: 15px 0 35px;
@@ -8311,21 +8232,21 @@ body.modal-open {
   }
 
   .ana-service-card .card-image {
-  width: 100%;
-  height: 280px;
-  margin: 0 0 14px;
-  overflow: hidden;
-  border-radius: 9px;
-  background: #eee3d5;
-}
+    width: 100%;
+    height: 280px;
+    margin: 0 0 14px;
+    overflow: hidden;
+    border-radius: 9px;
+    background: #eee3d5;
+  }
 
-.ana-service-card .card-image img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-}
+  .ana-service-card .card-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
 
   .ana-service-card h3 {
     font-size: 16px;
@@ -8339,16 +8260,13 @@ body.modal-open {
     padding: 28px 20px;
     margin: 25px auto 35px;
   }
-
 }
-
 
 /* ==========================================
    RESPONSIVE — MOBILE
 ========================================== */
 
 @media (max-width: 480px) {
-
   .ana-services-section {
     grid-template-columns: 1fr;
     gap: 18px;
@@ -8453,10 +8371,10 @@ body.modal-open {
   min-width: 0;
   box-sizing: border-box;
   background: #fffaf4;
-  border: 1px solid rgba(166,126,78,.25);
+  border: 1px solid rgba(166, 126, 78, 0.25);
   border-radius: 12px;
   padding: 16px;
-  box-shadow: 0 6px 20px rgba(79,57,38,.07);
+  box-shadow: 0 6px 20px rgba(79, 57, 38, 0.07);
 }
 
 .ana-techniques-section .card-image {
@@ -8519,17 +8437,10 @@ body.modal-open {
 .ana-courses-section > .section-title {
   text-align: center;
   margin: 0 0 38px;
-  background: linear-gradient(
-    135deg,
-    #f6f1e6,
-    #e9dcc1,
-    #fdf8ec
-  );
-
-  
+  background: linear-gradient(135deg, #f6f1e6, #e9dcc1, #fdf8ec);
 
   box-shadow:
-    0 10px 30px rgba(0, 0, 0, 0.10),
+    0 10px 30px rgba(0, 0, 0, 0.1),
     inset 0 1px 0 rgba(255, 255, 255, 0.7);
 }
 
@@ -8541,20 +8452,14 @@ body.modal-open {
   max-width: 1150px;
   margin: 0 auto;
   padding: 28px;
-  background: linear-gradient(
-    135deg,
-    #f6f1e6,
-    #e9dcc1,
-    #fdf8ec
-  );
-
+  background: linear-gradient(135deg, #f6f1e6, #e9dcc1, #fdf8ec);
 
   box-shadow:
-    0 10px 30px rgba(0, 0, 0, 0.10),
+    0 10px 30px rgba(0, 0, 0, 0.1),
     inset 0 1px 0 rgba(255, 255, 255, 0.7);
-  border: 1px solid rgba(166,126,78,.3);
+  border: 1px solid rgba(166, 126, 78, 0.3);
   border-radius: 14px;
-  box-shadow: 0 10px 30px rgba(79,57,38,.08);
+  box-shadow: 0 10px 30px rgba(79, 57, 38, 0.08);
   box-sizing: border-box;
 }
 
@@ -8684,18 +8589,13 @@ body.modal-open {
   padding: 25px 20px;
   box-sizing: border-box;
 
-  background: linear-gradient(
-    135deg,
-    #f6f1e6,
-    #e9dcc1,
-    #fdf8ec
-  );
+  background: linear-gradient(135deg, #f6f1e6, #e9dcc1, #fdf8ec);
 
   border: 1px solid rgba(207, 162, 74, 0.35);
   border-radius: 14px;
 
   box-shadow:
-    0 10px 30px rgba(0, 0, 0, 0.10),
+    0 10px 30px rgba(0, 0, 0, 0.1),
     inset 0 1px 0 rgba(255, 255, 255, 0.7);
 }
 
@@ -8762,19 +8662,14 @@ body.modal-open {
   text-transform: uppercase;
 
   color: var(--text-main);
-  background: linear-gradient(
-    135deg,
-    #f6f1e6,
-    #e9dcc1,
-    #fdf8ec
-  );
+  background: linear-gradient(135deg, #f6f1e6, #e9dcc1, #fdf8ec);
 
   border: 1px solid rgba(207, 162, 74, 0.35);
   text-decoration: none;
   cursor: pointer;
 
   box-shadow:
-    0 6px 18px rgba(0, 0, 0, 0.10),
+    0 6px 18px rgba(0, 0, 0, 0.1),
     inset 0 1px 0 rgba(255, 255, 255, 0.7);
 
   transition: all 0.35s ease;
@@ -8804,17 +8699,12 @@ body.modal-open {
 
   padding: 22px 18px;
 
-  background: linear-gradient(
-    135deg,
-    #f6f1e6,
-    #e9dcc1,
-    #fdf8ec
-  );
+  background: linear-gradient(135deg, #f6f1e6, #e9dcc1, #fdf8ec);
 
   border: 1px solid rgba(207, 162, 74, 0.35);
   border-radius: 14px;
 
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.10);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
 }
 
 .ana-sidebar-nav h3 {
@@ -8831,12 +8721,7 @@ body.modal-open {
   border-radius: 999px;
   border: 1px solid rgba(207, 162, 74, 0.3);
 
-  background: linear-gradient(
-    135deg,
-    #f6f1e6,
-    #e9dcc1,
-    #fdf8ec
-  );
+  background: linear-gradient(135deg, #f6f1e6, #e9dcc1, #fdf8ec);
 
   color: var(--text-main);
   font-family: "Poppins", sans-serif;
@@ -8863,18 +8748,13 @@ body.modal-open {
   padding: 24px 20px;
   box-sizing: border-box;
 
-  background: linear-gradient(
-    135deg,
-    #f6f1e6,
-    #e9dcc1,
-    #fdf8ec
-  );
+  background: linear-gradient(135deg, #f6f1e6, #e9dcc1, #fdf8ec);
 
   border: 1px solid rgba(207, 162, 74, 0.35);
   border-radius: 14px;
 
   box-shadow:
-    0 10px 30px rgba(0, 0, 0, 0.10),
+    0 10px 30px rgba(0, 0, 0, 0.1),
     inset 0 1px 0 rgba(255, 255, 255, 0.7);
 }
 
@@ -8910,12 +8790,7 @@ body.modal-open {
   border-radius: 999px;
   border: 1px solid rgba(207, 162, 74, 0.35);
 
-  background: linear-gradient(
-    135deg,
-    #f6f1e6,
-    #e9dcc1,
-    #fdf8ec
-  );
+  background: linear-gradient(135deg, #f6f1e6, #e9dcc1, #fdf8ec);
 
   color: var(--text-main);
   font-family: "Poppins", sans-serif;
@@ -8926,7 +8801,7 @@ body.modal-open {
   text-decoration: none;
 
   box-shadow:
-    0 6px 18px rgba(0, 0, 0, 0.10),
+    0 6px 18px rgba(0, 0, 0, 0.1),
     inset 0 1px 0 rgba(255, 255, 255, 0.7);
 
   transition: all 0.35s ease;
