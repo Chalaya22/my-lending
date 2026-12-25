@@ -4150,7 +4150,7 @@ html {
     inset 0 1px 0 rgba(255, 255, 255, 0.8);
 }
 
-=======>>>>>>>f37933c6fe513a62a6709ffab18bcb389cd42e32 .effect-level {
+.effect-level {
   display: flex;
   gap: 6px;
   align-items: center;
